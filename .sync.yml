@@ -10,3 +10,7 @@ spec/spec_helper_acceptance.rb:
 
 spec/spec_helper.rb:
   facterdb_string_keys: true
+
+.github/workflows/ci.yml:
+  with:
+    beaker_hypervisor: 'vagrant_libvirt'

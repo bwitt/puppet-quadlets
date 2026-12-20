@@ -21,10 +21,6 @@ describe 'quadlets::quadlet' do
           unit_entry     => {
             'Description' => 'Trivial Pod',
           },
-          pod_entry      => {
-            # work-around for https://github.com/voxpupuli/beaker-docker/issues/171
-            'PodmanArgs' => '--infra-image=registry.k8s.io/pause:3.9',
-          },
           active          => true,
         }
 

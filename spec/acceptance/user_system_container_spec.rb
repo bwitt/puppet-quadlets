@@ -20,19 +20,6 @@ describe 'quadlets::quadlet' do
           ensure => true,
           enable => true,
         }
-        if $facts['os']['family'] != 'Debian' {
-          exec{'setcap_newgidmap':
-            command => '/usr/sbin/setcap cap_setgid=ep /usr/bin/newgidmap',
-            unless  => '/usr/sbin/getcap /usr/bin/newgidmap | grep -q cap_setgid=ep',
-            before  => User['robot'],
-          }
-          exec{'setcap_newuidmap':
-            command => '/usr/sbin/setcap cap_setuid=ep /usr/bin/newuidmap',
-            unless  => '/usr/sbin/getcap /usr/bin/newuidmap | grep -q cap_setuid=ep',
-            before  => User['robot'],
-          }
-        }
-        # end hacks to make it work on rootless in rootless container
         quadlets::user{'robot':
           subuid => [20000,5000],
           subgid => [20000,5000],
