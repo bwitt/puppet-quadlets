@@ -4,6 +4,14 @@ require 'spec_helper_acceptance'
 
 describe 'quadlets::quadlet' do
   context 'with 3 simple CentOS user containers of 2 different users running' do
+    # Label /nfs/home like /home so rootless podman can use it on SELinux hosts
+    before(:all) do
+      if fact('os.selinux.enabled').to_s == 'true'
+        default.install_package('policycoreutils-python-utils')
+        shell('semanage fcontext -a -e /home /nfs/home')
+      end
+    end
+
     let(:manifest) do
       <<-PUPPET
 
