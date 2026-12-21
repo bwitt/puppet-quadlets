@@ -76,12 +76,12 @@ describe 'quadlets::quadlet' do
 
     describe 'centos-system-user.service user unit' do
       it 'is running' do
-        result = command('systemctl --user --machine robot@ is-active centos-system-user.service')
+        result = user_systemctl('robot', 'is-active centos-system-user.service')
         expect(result.stdout.strip).to eq('active')
       end
 
       it 'is enabled' do
-        result = command('systemctl --user --machine robot@ is-enabled centos-system-user.service')
+        result = user_systemctl('robot', 'is-enabled centos-system-user.service')
         expect(result.stdout.strip).to eq('generated')
       end
     end

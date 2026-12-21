@@ -131,36 +131,36 @@ describe 'quadlets::quadlet' do
 
     describe 'centos.service user1 unit' do
       it 'is running' do
-        result = command('systemctl --user --machine containers@ is-active centos-user1.service')
+        result = user_systemctl('containers', 'is-active centos-user1.service')
         expect(result.stdout.strip).to eq('active')
       end
 
       it 'is enabled' do
-        result = command('systemctl --user --machine containers@ is-enabled centos-user1.service')
+        result = user_systemctl('containers', 'is-enabled centos-user1.service')
         expect(result.stdout.strip).to eq('generated')
       end
     end
 
     describe 'centos.service user2 unit' do
       it 'is running' do
-        result = command('systemctl --user --machine containers@ is-active centos-user2.service')
+        result = user_systemctl('containers', 'is-active centos-user2.service')
         expect(result.stdout.strip).to eq('active')
       end
 
       it 'is enabled' do
-        result = command('systemctl --user --machine containers@ is-enabled centos-user2.service')
+        result = user_systemctl('containers', 'is-enabled centos-user2.service')
         expect(result.stdout.strip).to eq('generated')
       end
     end
 
     describe 'centos.service user3 unit' do
       it 'is running' do
-        result = command('systemctl --user --machine steve@ is-active centos-user3.service')
+        result = user_systemctl('steve', 'is-active centos-user3.service')
         expect(result.stdout.strip).to eq('active')
       end
 
       it 'is enabled' do
-        result = command('systemctl --user --machine steve@ is-enabled centos-user3.service')
+        result = user_systemctl('steve', 'is-enabled centos-user3.service')
         expect(result.stdout.strip).to eq('generated')
       end
     end
